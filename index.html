@@ -94,6 +94,11 @@
     .witem-word{flex:1;font-size:15px;font-weight:500;color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .witem-pct{font-family:'DM Mono',monospace;font-size:12px;flex-shrink:0}
     .witem-learned{font-size:14px;flex-shrink:0}
+    .witem-lvl{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);flex-shrink:0;min-width:36px;text-align:right}
+    .witem-lvl.l3{color:var(--green);font-size:14px}
+    .pool-stats{font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);margin-bottom:16px;line-height:1.5}
+    .lvl-bar{height:4px;background:var(--border);border-radius:2px;margin-top:10px}
+    .lvl-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .3s}
     .witem-conj{font-size:11px;flex-shrink:0}
     .pct-good{color:var(--green)}.pct-mid{color:var(--orange)}.pct-bad{color:var(--red)}.pct-none{color:var(--muted)}
     .show-learned-row{display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-shrink:0}
@@ -227,6 +232,10 @@
 <div class="screen active" id="screen-fiszki">
   <div class="sec-lbl">KATEGORIA</div>
   <div class="cat-bar" id="f-cats"></div>
+  <div class="show-learned-row" style="margin-bottom:10px">
+    <button class="toggle-btn on" id="f-pool-toggle" onclick="togglePool()"></button>
+    <span class="toggle-lbl" id="f-pool-lbl">Tylko aktywna pula (15)</span>
+  </div>
   <div class="divider"></div>
   <div class="prog"><div class="prog-fill" id="f-prog"></div></div>
   <p class="card-tap">dotknij kartę, żeby obrócić</p>
@@ -301,6 +310,15 @@
     <div class="config-title" id="config-title"></div>
     <div class="sec-lbl" style="margin-bottom:8px">KATEGORIA</div>
     <div class="cat-bar" id="config-cats" style="margin-bottom:16px"></div>
+    <div id="config-pool-section" style="display:none">
+      <div class="sec-lbl" style="margin-bottom:8px">AKTYWNA PULA</div>
+      <div class="show-learned-row" style="margin-bottom:10px">
+        <button class="toggle-btn on" id="cfg-pool-toggle" onclick="togglePool()"></button>
+        <span class="toggle-lbl">Tylko słówka w nauce (pula)</span>
+      </div>
+      <div class="cat-bar" id="cfg-pool-sizes" style="margin-bottom:8px"></div>
+      <div class="pool-stats" id="cfg-pool-stats"></div>
+    </div>
     <div id="config-tenses-section" style="display:none">
       <div class="sec-lbl" style="margin-bottom:8px">CZASY</div>
       <div class="cat-bar" id="config-tenses" style="margin-bottom:16px"></div>
@@ -515,6 +533,11 @@
       <div class="stat-box"><div class="stat-val pct-none" id="d-pct">--</div><div class="stat-lbl">SKUTECZNOŚĆ</div></div>
     </div>
     <div class="sr-box">
+      <div class="sr-title">Poziom nauki</div>
+      <div class="sr-next" id="d-lvl"></div>
+      <div class="lvl-bar"><div class="lvl-fill" id="d-lvl-fill"></div></div>
+    </div>
+    <div class="sr-box">
       <div class="sr-title">Spaced Repetition</div>
       <div class="sr-next" id="d-sr-next">Brak danych</div>
     </div>
@@ -575,7 +598,7 @@
 </div>
 
 <div style="text-align:center;padding:8px 0 12px;flex-shrink:0">
-  <span style="font-family:'DM Mono',monospace;font-size:10px;color:#444455">v0.19b</span>
+  <span style="font-family:'DM Mono',monospace;font-size:10px;color:#444455">v0.20</span>
 </div>
 
 <!-- EDIT MODAL -->
@@ -604,8 +627,16 @@ function save(){try{localStorage.setItem(SK,JSON.stringify(data));}catch(e){}}
 function getCats(w){return Array.isArray(w.cat)?w.cat:[w.cat];}
 function pct(w){if(!w.stats||!w.stats.shown)return null;return Math.round((w.stats.correct/w.stats.shown)*100);}
 
+const DAY_MS=86400000;
+const LV_NEED={1:10,2:5};   // serie potrzebne na poziomach 1 i 2
 function ensureStats(w){
   if(!w.stats)w.stats={shown:0,correct:0,interval:1,easeFactor:2.5,nextReview:0};
+  if(w.lvl===undefined){
+    // migracja: nauczone -> 3, ćwiczone -> 1, reszta nowe
+    w.lvl=w.learned?3:(w.stats.shown>0?1:0);
+    w.streak=0;w.miss=0;w.pool=false;
+    if(w.lvl===3&&w.stats.interval<3)w.stats.interval=3;
+  }
 }
 
 function load(){
@@ -618,25 +649,46 @@ function load(){
     const d={"cats":["Czasowniki","Rzeczowniki","Przymiotniki","Jedzenie","Rodzina","Kolory"],"words":[{"pl":"być","es":"ser","cat":"Czasowniki","conjugation":{"Presente":["soy","eres","es","somos","sois","son"],"Pretérito perfecto simple":["fui","fuiste","fue","fuimos","fuisteis","fueron"],"Pretérito imperfecto":["era","eras","era","éramos","erais","eran"],"Futuro":["seré","serás","será","seremos","seréis","serán"],"Condicional":["sería","serías","sería","seríamos","seríais","serían"],"Presente subjuntivo":["sea","seas","sea","seamos","seáis","sean"],"Imperativo":["sé","sea","seamos","sed","sean"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"być (stan/miejsce)","es":"estar","cat":"Czasowniki","conjugation":{"Presente":["estoy","estás","está","estamos","estáis","están"],"Pretérito perfecto simple":["estuve","estuviste","estuvo","estuvimos","estuvisteis","estuvieron"],"Pretérito imperfecto":["estaba","estabas","estaba","estábamos","estabais","estaban"],"Futuro":["estaré","estarás","estará","estaremos","estaréis","estarán"],"Condicional":["estaría","estarías","estaría","estaríamos","estaríais","estarían"],"Presente subjuntivo":["esté","estés","esté","estemos","estéis","estén"],"Imperativo":["está","esté","estemos","estad","estén"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"mieć","es":"tener","cat":"Czasowniki","conjugation":{"Presente":["tengo","tienes","tiene","tenemos","tenéis","tienen"],"Pretérito perfecto simple":["tuve","tuviste","tuvo","tuvimos","tuvisteis","tuvieron"],"Pretérito imperfecto":["tenía","tenías","tenía","teníamos","teníais","tenían"],"Futuro":["tendré","tendrás","tendrá","tendremos","tendréis","tendrán"],"Condicional":["tendría","tendrías","tendría","tendríamos","tendríais","tendrían"],"Presente subjuntivo":["tenga","tengas","tenga","tengamos","tengáis","tengan"],"Imperativo":["ten","tenga","tengamos","tened","tengan"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"robić","es":"hacer","cat":"Czasowniki","conjugation":{"Presente":["hago","haces","hace","hacemos","hacéis","hacen"],"Pretérito perfecto simple":["hice","hiciste","hizo","hicimos","hicisteis","hicieron"],"Pretérito imperfecto":["hacía","hacías","hacía","hacíamos","hacíais","hacían"],"Futuro":["haré","harás","hará","haremos","haréis","harán"],"Condicional":["haría","harías","haría","haríamos","haríais","harían"],"Presente subjuntivo":["haga","hagas","haga","hagamos","hagáis","hagan"],"Imperativo":["haz","haga","hagamos","haced","hagan"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"móc","es":"poder","cat":"Czasowniki","conjugation":{"Presente":["puedo","puedes","puede","podemos","podéis","pueden"],"Pretérito perfecto simple":["pude","pudiste","pudo","pudimos","pudisteis","pudieron"],"Pretérito imperfecto":["podía","podías","podía","podíamos","podíais","podían"],"Futuro":["podré","podrás","podrá","podremos","podréis","podrán"],"Condicional":["podría","podrías","podría","podríamos","podríais","podrían"],"Presente subjuntivo":["pueda","puedas","pueda","podamos","podáis","puedan"],"Imperativo":["puede","pueda","podamos","poded","puedan"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"chcieć / kochać","es":"querer","cat":"Czasowniki","conjugation":{"Presente":["quiero","quieres","quiere","queremos","queréis","quieren"],"Pretérito perfecto simple":["quise","quisiste","quiso","quisimos","quisisteis","quisieron"],"Pretérito imperfecto":["quería","querías","quería","queríamos","queríais","querían"],"Futuro":["querré","querrás","querrá","querremos","querréis","querrán"],"Condicional":["querría","querrías","querría","querríamos","querríais","querrían"],"Presente subjuntivo":["quiera","quieras","quiera","queramos","queráis","quieran"],"Imperativo":["quiere","quiera","queramos","quered","quieran"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"iść / jechać","es":"ir","cat":"Czasowniki","conjugation":{"Presente":["voy","vas","va","vamos","vais","van"],"Pretérito perfecto simple":["fui","fuiste","fue","fuimos","fuisteis","fueron"],"Pretérito imperfecto":["iba","ibas","iba","íbamos","ibais","iban"],"Futuro":["iré","irás","irá","iremos","iréis","irán"],"Condicional":["iría","irías","iría","iríamos","iríais","irían"],"Presente subjuntivo":["vaya","vayas","vaya","vayamos","vayáis","vayan"],"Imperativo":["ve","vaya","vayamos","id","vayan"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"przychodzić","es":"venir","cat":"Czasowniki","conjugation":{"Presente":["vengo","vienes","viene","venimos","venís","vienen"],"Pretérito perfecto simple":["vine","viniste","vino","vinimos","vinisteis","vinieron"],"Pretérito imperfecto":["venía","venías","venía","veníamos","veníais","venían"],"Futuro":["vendré","vendrás","vendrá","vendremos","vendréis","vendrán"],"Condicional":["vendría","vendrías","vendría","vendríamos","vendríais","vendrían"],"Presente subjuntivo":["venga","vengas","venga","vengamos","vengáis","vengan"],"Imperativo":["ven","venga","vengamos","venid","vengan"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"mówić / powiedzieć","es":"decir","cat":"Czasowniki","conjugation":{"Presente":["digo","dices","dice","decimos","decís","dicen"],"Pretérito perfecto simple":["dije","dijiste","dijo","dijimos","dijisteis","dijeron"],"Pretérito imperfecto":["decía","decías","decía","decíamos","decíais","decían"],"Futuro":["diré","dirás","dirá","diremos","diréis","dirán"],"Condicional":["diría","dirías","diría","diríamos","diríais","dirían"],"Presente subjuntivo":["diga","digas","diga","digamos","digáis","digan"],"Imperativo":["di","diga","digamos","decid","digan"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"dawać","es":"dar","cat":"Czasowniki","conjugation":{"Presente":["doy","das","da","damos","dais","dan"],"Pretérito perfecto simple":["di","diste","dio","dimos","disteis","dieron"],"Pretérito imperfecto":["daba","dabas","daba","dábamos","dabais","daban"],"Futuro":["daré","darás","dará","daremos","daréis","darán"],"Condicional":["daría","darías","daría","daríamos","daríais","darían"],"Presente subjuntivo":["dé","des","dé","demos","deis","den"],"Imperativo":["da","dé","demos","dad","den"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"wiedzieć","es":"saber","cat":"Czasowniki","conjugation":{"Presente":["sé","sabes","sabe","sabemos","sabéis","saben"],"Pretérito perfecto simple":["supe","supiste","supo","supimos","supisteis","supieron"],"Pretérito imperfecto":["sabía","sabías","sabía","sabíamos","sabíais","sabían"],"Futuro":["sabré","sabrás","sabrá","sabremos","sabréis","sabrán"],"Condicional":["sabría","sabrías","sabría","sabríamos","sabríais","sabrían"],"Presente subjuntivo":["sepa","sepas","sepa","sepamos","sepáis","sepan"],"Imperativo":["sabe","sepa","sepamos","sabed","sepan"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"widzieć","es":"ver","cat":"Czasowniki","conjugation":{"Presente":["veo","ves","ve","vemos","veis","ven"],"Pretérito perfecto simple":["vi","viste","vio","vimos","visteis","vieron"],"Pretérito imperfecto":["veía","veías","veía","veíamos","veíais","veían"],"Futuro":["veré","verás","verá","veremos","veréis","verán"],"Condicional":["vería","verías","vería","veríamos","veríais","verían"],"Presente subjuntivo":["vea","veas","vea","veamos","veáis","vean"],"Imperativo":["ve","vea","veamos","ved","vean"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"przyjeżdżać / przychodzić","es":"llegar","cat":"Czasowniki","conjugation":{"Presente":["llego","llegas","llega","llegamos","llegáis","llegan"],"Pretérito perfecto simple":["llegué","llegaste","llegó","llegamos","llegasteis","llegaron"],"Pretérito imperfecto":["llegaba","llegabas","llegaba","llegábamos","llegabais","llegaban"],"Futuro":["llegaré","llegarás","llegará","llegaremos","llegaréis","llegarán"],"Condicional":["llegaría","llegarías","llegaría","llegaríamos","llegaríais","llegarían"],"Presente subjuntivo":["llegue","llegues","llegue","lleguemos","lleguéis","lleguen"],"Imperativo":["llega","llegue","lleguemos","llegad","lleguen"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"mijać / spędzać","es":"pasar","cat":"Czasowniki","conjugation":{"Presente":["paso","pasas","pasa","pasamos","pasáis","pasan"],"Pretérito perfecto simple":["pasé","pasaste","pasó","pasamos","pasasteis","pasaron"],"Pretérito imperfecto":["pasaba","pasabas","pasaba","pasábamos","pasabais","pasaban"],"Futuro":["pasaré","pasarás","pasará","pasaremos","pasaréis","pasarán"],"Condicional":["pasaría","pasarías","pasaría","pasaríamos","pasaríais","pasarían"],"Presente subjuntivo":["pase","pases","pase","pasemos","paséis","pasen"],"Imperativo":["pasa","pase","pasemos","pasad","pasen"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"musieć / być winnym","es":"deber","cat":"Czasowniki","conjugation":{"Presente":["debo","debes","debe","debemos","debéis","deben"],"Pretérito perfecto simple":["debí","debiste","debió","debimos","debisteis","debieron"],"Pretérito imperfecto":["debía","debías","debía","debíamos","debíais","debían"],"Futuro":["deberé","deberás","deberá","deberemos","deberéis","deberán"],"Condicional":["debería","deberías","debería","deberíamos","deberíais","deberían"],"Presente subjuntivo":["deba","debas","deba","debamos","debáis","deban"],"Imperativo":["debe","deba","debamos","debed","deban"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"kłaść / stawiać","es":"poner","cat":"Czasowniki","conjugation":{"Presente":["pongo","pones","pone","ponemos","ponéis","ponen"],"Pretérito perfecto simple":["puse","pusiste","puso","pusimos","pusisteis","pusieron"],"Pretérito imperfecto":["ponía","ponías","ponía","poníamos","poníais","ponían"],"Futuro":["pondré","pondrás","pondrá","pondremos","pondréis","pondrán"],"Condicional":["pondría","pondrías","pondría","pondríamos","pondríais","pondrían"],"Presente subjuntivo":["ponga","pongas","ponga","pongamos","pongáis","pongan"],"Imperativo":["pon","ponga","pongamos","poned","pongan"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"wydawać się","es":"parecer","cat":"Czasowniki","conjugation":{"Presente":["parezco","pareces","parece","parecemos","parecéis","parecen"],"Pretérito perfecto simple":["parecí","pareciste","pareció","parecimos","parecisteis","parecieron"],"Pretérito imperfecto":["parecía","parecías","parecía","parecíamos","parecíais","parecían"],"Futuro":["pareceré","parecerás","parecerá","pareceremos","pareceréis","parecerán"],"Condicional":["parecería","parecerías","parecería","pareceríamos","pareceríais","parecerían"],"Presente subjuntivo":["parezca","parezcas","parezca","parezcamos","parezcáis","parezcan"],"Imperativo":["parece","parezca","parezcamos","pareced","parezcan"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"zostawać / pozostawać","es":"quedar","cat":"Czasowniki","conjugation":{"Presente":["quedo","quedas","queda","quedamos","quedáis","quedan"],"Pretérito perfecto simple":["quedé","quedaste","quedó","quedamos","quedasteis","quedaron"],"Pretérito imperfecto":["quedaba","quedabas","quedaba","quedábamos","quedabais","quedaban"],"Futuro":["quedaré","quedarás","quedará","quedaremos","quedaréis","quedarán"],"Condicional":["quedaría","quedarías","quedaría","quedaríamos","quedaríais","quedarían"],"Presente subjuntivo":["quede","quedes","quede","quedemos","quedéis","queden"],"Imperativo":["queda","quede","quedemos","quedad","queden"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"wierzyć / myśleć","es":"creer","cat":"Czasowniki","conjugation":{"Presente":["creo","crees","cree","creemos","creéis","creen"],"Pretérito perfecto simple":["creí","creíste","creyó","creímos","creísteis","creyeron"],"Pretérito imperfecto":["creía","creías","creía","creíamos","creíais","creían"],"Futuro":["creeré","creerás","creerá","creeremos","creeréis","creerán"],"Condicional":["creería","creerías","creería","creeríamos","creeríais","creerían"],"Presente subjuntivo":["crea","creas","crea","creamos","creáis","crean"],"Imperativo":["cree","crea","creamos","creed","crean"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"mówić","es":"hablar","cat":"Czasowniki","conjugation":{"Presente":["hablo","hablas","habla","hablamos","habláis","hablan"],"Pretérito perfecto simple":["hablé","hablaste","habló","hablamos","hablasteis","hablaron"],"Pretérito imperfecto":["hablaba","hablabas","hablaba","hablábamos","hablabais","hablaban"],"Futuro":["hablaré","hablarás","hablará","hablaremos","hablaréis","hablarán"],"Condicional":["hablaría","hablarías","hablaría","hablaríamos","hablaríais","hablarían"],"Presente subjuntivo":["hable","hables","hable","hablemos","habléis","hablen"],"Imperativo":["habla","hable","hablemos","hablad","hablen"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"nieść / nosić","es":"llevar","cat":"Czasowniki","conjugation":{"Presente":["llevo","llevas","lleva","llevamos","lleváis","llevan"],"Pretérito perfecto simple":["llevé","llevaste","llevó","llevamos","llevasteis","llevaron"],"Pretérito imperfecto":["llevaba","llevabas","llevaba","llevábamos","llevabais","llevaban"],"Futuro":["llevaré","llevarás","llevará","llevaremos","llevaréis","llevarán"],"Condicional":["llevaría","llevarías","llevaría","llevaríamos","llevaríais","llevarían"],"Presente subjuntivo":["lleve","lleves","lleve","llevemos","lleváis","lleven"],"Imperativo":["lleva","lleve","llevemos","llevad","lleven"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"zostawiać / pozwalać","es":"dejar","cat":"Czasowniki","conjugation":{"Presente":["dejo","dejas","deja","dejamos","dejáis","dejan"],"Pretérito perfecto simple":["dejé","dejaste","dejó","dejamos","dejasteis","dejaron"],"Pretérito imperfecto":["dejaba","dejabas","dejaba","dejábamos","dejabais","dejaban"],"Futuro":["dejaré","dejarás","dejará","dejaremos","dejaréis","dejarán"],"Condicional":["dejaría","dejarías","dejaría","dejaríamos","dejaríais","dejarían"],"Presente subjuntivo":["deje","dejes","deje","dejemos","dejéis","dejen"],"Imperativo":["deja","deje","dejemos","dejad","dejen"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"kontynuować / podążać","es":"seguir","cat":"Czasowniki","conjugation":{"Presente":["sigo","sigues","sigue","seguimos","seguís","siguen"],"Pretérito perfecto simple":["seguí","seguiste","siguió","seguimos","seguisteis","siguieron"],"Pretérito imperfecto":["seguía","seguías","seguía","seguíamos","seguíais","seguían"],"Futuro":["seguiré","seguirás","seguirá","seguiremos","seguiréis","seguirán"],"Condicional":["seguiría","seguirías","seguiría","seguiríamos","seguiríais","seguirían"],"Presente subjuntivo":["siga","sigas","siga","sigamos","sigáis","sigan"],"Imperativo":["sigue","siga","sigamos","seguid","sigan"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"znajdować","es":"encontrar","cat":"Czasowniki","conjugation":{"Presente":["encuentro","encuentras","encuentra","encontramos","encontráis","encuentran"],"Pretérito perfecto simple":["encontré","encontraste","encontró","encontramos","encontrasteis","encontraron"],"Pretérito imperfecto":["encontraba","encontrabas","encontraba","encontrábamos","encontrabais","encontraban"],"Futuro":["encontraré","encontrarás","encontrará","encontraremos","encontraréis","encontrarán"],"Condicional":["encontraría","encontrarías","encontraría","encontraríamos","encontraríais","encontrarían"],"Presente subjuntivo":["encuentre","encuentres","encuentre","encontremos","encontréis","encuentren"],"Imperativo":["encuentra","encuentre","encontremos","encontrad","encuentren"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"dzwonić / nazywać","es":"llamar","cat":"Czasowniki","conjugation":{"Presente":["llamo","llamas","llama","llamamos","llamáis","llaman"],"Pretérito perfecto simple":["llamé","llamaste","llamó","llamamos","llamasteis","llamaron"],"Pretérito imperfecto":["llamaba","llamabas","llamaba","llamábamos","llamabais","llamaban"],"Futuro":["llamaré","llamarás","llamará","llamaremos","llamaréis","llamarán"],"Condicional":["llamaría","llamarías","llamaría","llamaríamos","llamaríais","llamarían"],"Presente subjuntivo":["llame","llames","llame","llamemos","llaméis","llamen"],"Imperativo":["llama","llame","llamemos","llamad","llamen"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"wracać","es":"volver","cat":"Czasowniki","conjugation":{"Presente":["vuelvo","vuelves","vuelve","volvemos","volvéis","vuelven"],"Pretérito perfecto simple":["volví","volviste","volvió","volvimos","volvisteis","volvieron"],"Pretérito imperfecto":["volvía","volvías","volvía","volvíamos","volvíais","volvían"],"Futuro":["volveré","volverás","volverá","volveremos","volveréis","volverán"],"Condicional":["volvería","volverías","volvería","volveríamos","volveríais","volverían"],"Presente subjuntivo":["vuelva","vuelvas","vuelva","volvamos","volváis","vuelvan"],"Imperativo":["vuelve","vuelva","volvamos","volved","vuelvan"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"myśleć","es":"pensar","cat":"Czasowniki","conjugation":{"Presente":["pienso","piensas","piensa","pensamos","pensáis","piensan"],"Pretérito perfecto simple":["pensé","pensaste","pensó","pensamos","pensasteis","pensaron"],"Pretérito imperfecto":["pensaba","pensabas","pensaba","pensábamos","pensabais","pensaban"],"Futuro":["pensaré","pensarás","pensará","pensaremos","pensaréis","pensarán"],"Condicional":["pensaría","pensarías","pensaría","pensaríamos","pensaríais","pensarían"],"Presente subjuntivo":["piense","pienses","piense","pensemos","penséis","piensen"],"Imperativo":["piensa","piense","pensemos","pensad","piensen"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"wychodzić","es":"salir","cat":"Czasowniki","conjugation":{"Presente":["salgo","sales","sale","salimos","salís","salen"],"Pretérito perfecto simple":["salí","saliste","salió","salimos","salisteis","salieron"],"Pretérito imperfecto":["salía","salías","salía","salíamos","salíais","salían"],"Futuro":["saldré","saldrás","saldrá","saldremos","saldréis","saldrán"],"Condicional":["saldría","saldrías","saldría","saldríamos","saldríais","saldrían"],"Presente subjuntivo":["salga","salgas","salga","salgamos","salgáis","salgan"],"Imperativo":["sal","salga","salgamos","salid","salgan"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"znać / poznawać","es":"conocer","cat":"Czasowniki","conjugation":{"Presente":["conozco","conoces","conoce","conocemos","conocéis","conocen"],"Pretérito perfecto simple":["conocí","conociste","conoció","conocimos","conocisteis","conocieron"],"Pretérito imperfecto":["conocía","conocías","conocía","conocíamos","conocíais","conocían"],"Futuro":["conoceré","conocerás","conocerá","conoceremos","conoceréis","conocerán"],"Condicional":["conocería","conocerías","conocería","conoceríamos","conoceríais","conocerían"],"Presente subjuntivo":["conozca","conozcas","conozca","conozcamos","conozcáis","conozcan"],"Imperativo":["conoce","conozca","conozcamos","conoced","conozcan"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"czuć","es":"sentir","cat":"Czasowniki","conjugation":{"Presente":["siento","sientes","siente","sentimos","sentís","sienten"],"Pretérito perfecto simple":["sentí","sentiste","sintió","sentimos","sentisteis","sintieron"],"Pretérito imperfecto":["sentía","sentías","sentía","sentíamos","sentíais","sentían"],"Futuro":["sentiré","sentirás","sentirá","sentiremos","sentiréis","sentirán"],"Condicional":["sentiría","sentirías","sentiría","sentiríamos","sentiríais","sentirían"],"Presente subjuntivo":["sienta","sientas","sienta","sintamos","sintáis","sientan"],"Imperativo":["siente","sienta","sintamos","sentid","sientan"]},"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"matka","es":"madre","cat":["Rzeczowniki","Rodzina"],"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"ojciec","es":"padre","cat":["Rzeczowniki","Rodzina"],"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"brat","es":"hermano","cat":["Rzeczowniki","Rodzina"],"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"siostra","es":"hermana","cat":["Rzeczowniki","Rodzina"],"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"syn","es":"hijo","cat":["Rzeczowniki","Rodzina"],"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"córka","es":"hija","cat":["Rzeczowniki","Rodzina"],"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"dziadek","es":"abuelo","cat":["Rzeczowniki","Rodzina"],"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"babcia","es":"abuela","cat":["Rzeczowniki","Rodzina"],"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"mąż","es":"marido","cat":["Rzeczowniki","Rodzina"],"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"żona","es":"esposa","cat":["Rzeczowniki","Rodzina"],"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"chleb","es":"pan","cat":["Rzeczowniki","Jedzenie"],"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"woda","es":"agua","cat":["Rzeczowniki","Jedzenie"],"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"mleko","es":"leche","cat":["Rzeczowniki","Jedzenie"],"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"mięso","es":"carne","cat":["Rzeczowniki","Jedzenie"],"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"ryba","es":"pescado","cat":["Rzeczowniki","Jedzenie"],"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"jajko","es":"huevo","cat":["Rzeczowniki","Jedzenie"],"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"ser","es":"queso","cat":["Rzeczowniki","Jedzenie"],"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"jabłko","es":"manzana","cat":["Rzeczowniki","Jedzenie"],"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"wino","es":"vino","cat":["Rzeczowniki","Jedzenie"],"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"kawa","es":"café","cat":["Rzeczowniki","Jedzenie"],"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"dom","es":"casa","cat":"Rzeczowniki","stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"miasto","es":"ciudad","cat":"Rzeczowniki","stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"czas","es":"tiempo","cat":"Rzeczowniki","stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"dzień","es":"día","cat":"Rzeczowniki","stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"rok","es":"año","cat":"Rzeczowniki","stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"człowiek","es":"persona","cat":"Rzeczowniki","stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"praca","es":"trabajo","cat":"Rzeczowniki","stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"pieniądze","es":"dinero","cat":"Rzeczowniki","stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"droga","es":"camino","cat":"Rzeczowniki","stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"życie","es":"vida","cat":"Rzeczowniki","stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"czerwony","es":"rojo","cat":["Przymiotniki","Kolory"],"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"niebieski","es":"azul","cat":["Przymiotniki","Kolory"],"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"zielony","es":"verde","cat":["Przymiotniki","Kolory"],"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"żółty","es":"amarillo","cat":["Przymiotniki","Kolory"],"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"czarny","es":"negro","cat":["Przymiotniki","Kolory"],"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"biały","es":"blanco","cat":["Przymiotniki","Kolory"],"stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"duży","es":"grande","cat":"Przymiotniki","stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"mały","es":"pequeño","cat":"Przymiotniki","stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"dobry","es":"bueno","cat":"Przymiotniki","stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"zły","es":"malo","cat":"Przymiotniki","stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"nowy","es":"nuevo","cat":"Przymiotniki","stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"stary","es":"viejo","cat":"Przymiotniki","stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"piękny","es":"hermoso","cat":"Przymiotniki","stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"szybki","es":"rápido","cat":"Przymiotniki","stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}},{"pl":"trudny","es":"difícil","cat":"Przymiotniki","stats":{"shown":0,"correct":0,"interval":1,"easeFactor":2.5,"nextReview":0}}]};
     data.cats=d.cats;data.words=d.words;
   }
+  data.settings=Object.assign({poolOn:true,poolSize:15},data.settings||{});
   data.words.forEach(ensureStats);
   renderAll();
 }
 
-// SPACED REPETITION (SM-2)
+// POZIOMY NAUKI: 0 nowe, 1 (10 z rzędu), 2 (5 z rzędu), 3 nauczone
 function srUpdate(w,correct){
   ensureStats(w);
   const s=w.stats;
   s.shown++;
+  if(correct)s.correct++;
+  if(w.lvl===0){w.lvl=1;w.streak=0;w.miss=0;}
   if(correct){
-    s.correct++;
-    s.easeFactor=Math.max(1.3,s.easeFactor+0.1);
-    s.interval=s.interval<=1?1:Math.round(s.interval*s.easeFactor);
+    w.miss=0;
+    if(w.lvl===1){
+      w.streak++;
+      if(w.streak>=LV_NEED[1]){w.lvl=2;w.streak=0;}
+    }else if(w.lvl===2){
+      w.streak++;
+      if(w.streak>=LV_NEED[2]){
+        w.lvl=3;w.streak=0;w.learned=true;w.pool=false;
+        s.interval=3;s.nextReview=Date.now()+3*DAY_MS;
+      }
+    }else{
+      // poziom 3: rzadkie powtórki, odstęp rośnie
+      s.interval=Math.min(60,Math.max(3,Math.round(s.interval*2)));
+      s.nextReview=Date.now()+s.interval*DAY_MS;
+    }
   }else{
-    s.easeFactor=Math.max(1.3,s.easeFactor-0.2);
-    s.interval=1;
+    if(w.lvl<3){
+      w.streak=0;
+    }else{
+      w.miss=(w.miss||0)+1;
+      s.interval=1;s.nextReview=Date.now()+DAY_MS;
+      if(w.miss>=2){
+        // zapomniane 2 razy z rzędu: wraca na poziom 2
+        w.lvl=2;w.streak=0;w.miss=0;w.learned=false;w.pool=true;s.nextReview=0;
+      }
+    }
   }
-  s.nextReview=Date.now()+s.interval*24*60*60*1000;
-  if(s.shown>=5&&pct(w)>=90&&!w.learned)w.learned=true;
   save();
 }
 
@@ -653,9 +705,114 @@ function fw(cat,inclLearned=false){
   return ws;
 }
 
+// ---------- AKTYWNA PULA ----------
+const POOL_EMPTY_MSG='Wszystkie słówka w tej kategorii są opanowane. Wyłącz "Tylko aktywna pula", żeby poćwiczyć mimo to.';
+const NEED4='Potrzebujesz minimum 4 słówek w kategorii';
+function shuffled(a){return [...a].sort(()=>Math.random()-.5);}
+function poolOn(){return data.settings.poolOn!==false;}
+function poolSize(){return data.settings.poolSize||15;}
+
+function buildPool(cat){
+  const all=fw(cat,true);
+  all.forEach(ensureStats);
+  const N=poolSize(),now=Date.now();
+  // słówka już w puli (ta sama kolejność zaawansowania, bez usuwania flag)
+  let active=all.filter(w=>w.pool&&w.lvl>=1&&w.lvl<=2)
+    .sort((a,b)=>(b.lvl-a.lvl)||(b.streak-a.streak));
+  active=active.slice(0,N);
+  if(active.length<N){
+    // najpierw już ćwiczone, które czekają, potem zupełnie nowe
+    const waiting=shuffled(all.filter(w=>!w.pool&&(w.lvl===1||w.lvl===2)))
+      .sort((a,b)=>(b.lvl-a.lvl)||(b.streak-a.streak));
+    const fresh=shuffled(all.filter(w=>w.lvl===0));
+    for(const w of [...waiting,...fresh]){
+      if(active.length>=N)break;
+      w.pool=true;
+      if(w.lvl===0){w.lvl=1;w.streak=0;w.miss=0;}
+      active.push(w);
+    }
+  }
+  // opanowane, którym minął termin powtórki (kilka na rundę)
+  const review=shuffled(all.filter(w=>w.lvl===3&&(!w.stats.nextReview||w.stats.nextReview<=now)))
+    .slice(0,Math.max(2,Math.round(N/5)));
+  save();
+  return {pool:active,review};
+}
+
+function gameWords(cat){
+  const dis=fw(cat,true);
+  if(!poolOn())return {q:srSort(fw(cat)),dis};
+  const s=buildPool(cat);
+  return {q:shuffled([...s.pool,...s.review]),dis};
+}
+function pickDis(list,w,field,n){
+  const seen=new Set([w[field]]),out=[];
+  for(const x of shuffled(list)){
+    if(out.length>=n)break;
+    if(x===w||seen.has(x[field]))continue;
+    seen.add(x[field]);out.push(x);
+  }
+  return out;
+}
+function gameEmpty(emptyId,mainEl,msg){
+  const e=document.getElementById(emptyId);
+  e.textContent=msg;e.style.display='flex';mainEl.style.display='none';
+}
+function noWordsMsg(){return poolOn()?POOL_EMPTY_MSG:'Brak słówek do ćwiczenia';}
+function snapLv(ws){const m=new Map();ws.forEach(w=>m.set(w,w.lvl));return m;}
+function noteLv(m){
+  let up=0,done=0,down=0;
+  m.forEach((l,w)=>{if(w.lvl>l){up++;if(w.lvl===3)done++;}else if(w.lvl<l)down++;});
+  const p=[];
+  if(up)p.push('awans: '+up);
+  if(done)p.push('nauczone: '+done);
+  if(down)p.push('spadek: '+down);
+  return p.length?' · '+p.join(' · '):'';
+}
+function lvlText(w){
+  ensureStats(w);
+  if(w.lvl===0)return 'Nowe';
+  if(w.lvl===3)return 'Nauczone';
+  return 'Poziom '+w.lvl+' · seria '+(w.streak||0)+'/'+LV_NEED[w.lvl];
+}
+function lvlBadge(w){
+  ensureStats(w);
+  const l=w.lvl,t=l===3?'✓':l===0?'nowe':'poz.'+l;
+  return '<span class="witem-lvl l'+l+'" title="'+lvlText(w)+'">'+t+'</span>';
+}
+function levelCounts(cat){
+  const c={n0:0,l1:0,l2:0,l3:0};
+  fw(cat,true).forEach(w=>{ensureStats(w);c[w.lvl===0?'n0':w.lvl===1?'l1':w.lvl===2?'l2':'l3']++;});
+  return c;
+}
+function renderPoolUI(){
+  const on=poolOn(),N=poolSize();
+  ['cfg-pool-toggle','f-pool-toggle'].forEach(id=>{const b=document.getElementById(id);if(b)b.classList.toggle('on',on);});
+  const fl=document.getElementById('f-pool-lbl');
+  if(fl)fl.textContent='Tylko aktywna pula ('+N+')';
+  const bar=document.getElementById('cfg-pool-sizes');
+  if(bar){
+    bar.innerHTML='';
+    [10,15,20].forEach(n=>{
+      const b=document.createElement('button');
+      b.className='cat-pill'+(n===N?' active':'');
+      b.textContent=n+' słówek';
+      b.onclick=()=>setPoolSize(n);
+      bar.appendChild(b);
+    });
+  }
+  const st=document.getElementById('cfg-pool-stats');
+  if(st){
+    const c=levelCounts(configCat);
+    st.textContent='Nowe '+c.n0+' · Poziom 1: '+c.l1+' · Poziom 2: '+c.l2+' · Nauczone: '+c.l3;
+  }
+}
+function togglePool(){data.settings.poolOn=!poolOn();save();fOrder=[];renderPoolUI();renderFiszki();}
+function setPoolSize(n){data.settings.poolSize=n;save();fOrder=[];renderPoolUI();renderFiszki();}
+
 function renderAll(){
   document.getElementById('hcount').textContent=data.words.length+' słówek';
-  renderCatBars();renderFiszki();renderWordList();renderCatMgmt();renderAddCats('inp-cats-check',[]);
+  renderCatBars();renderFiszki();renderWordList();renderCatMgmt();renderAddCats('inp-cats-check',[]);renderPoolUI();
 }
 
 // CAT BARS
@@ -677,25 +834,34 @@ function renderCatBars(){
 }
 
 // FISZKI
-let fIdx=0,fFlipped=false,fOrder=[];
+let fIdx=0,fFlipped=false,fOrder=[],fList=[];
 
+function fiszkiWords(){
+  if(!poolOn())return fw(fCat,true);
+  const s=buildPool(fCat);
+  return [...s.pool,...s.review];
+}
 function shuffleFiszki(){
-  const ws=fw(fCat,true);
-  fOrder=[...Array(ws.length).keys()].sort(()=>Math.random()-.5);
+  fList=fiszkiWords();
+  fOrder=[...Array(fList.length).keys()].sort(()=>Math.random()-.5);
   fIdx=0;fFlipped=false;
 }
 
 function renderFiszki(){
-  const ws=fw(fCat,true),card=document.getElementById('fiszka'),fb=document.getElementById('f-fb'),empty=document.getElementById('f-empty');
-  if(!ws.length){empty.style.display='flex';card.parentElement.style.display='none';fb.style.display='none';document.getElementById('f-ctr').textContent='0 / 0';document.getElementById('f-prog').style.width='0%';return;}
+  const card=document.getElementById('fiszka'),fb=document.getElementById('f-fb'),empty=document.getElementById('f-empty');
+  if(!fOrder.length||fOrder.length!==fList.length||fList.some(w=>!data.words.includes(w)))shuffleFiszki();
+  const ws=fList;
+  if(!ws.length){
+    empty.textContent=(poolOn()&&fw(fCat,true).length)?POOL_EMPTY_MSG:'Brak słówek w tej kategorii';
+    empty.style.display='flex';card.parentElement.style.display='none';fb.style.display='none';
+    document.getElementById('f-ctr').textContent='0 / 0';document.getElementById('f-prog').style.width='0%';return;
+  }
   empty.style.display='none';card.parentElement.style.display='';
-  // jeśli brak kolejności lub nieaktualna - tasuj
-  if(!fOrder.length||fOrder.length!==ws.length) shuffleFiszki();
   if(fIdx>=fOrder.length)fIdx=0;
   const w=ws[fOrder[fIdx]];
   document.getElementById('f-front').textContent=w.pl;
   document.getElementById('f-back').textContent=w.es;
-  document.getElementById('f-ctag').textContent=getCats(w).join(', ');
+  document.getElementById('f-ctag').textContent=getCats(w).join(', ')+' · '+lvlText(w);
   document.getElementById('f-ctr').textContent=(fIdx+1)+' / '+ws.length;
   document.getElementById('f-prog').style.width=(((fIdx+1)/ws.length)*100)+'%';
   if(fFlipped){card.classList.add('flipped');fb.style.display='flex';}
@@ -704,63 +870,71 @@ function renderFiszki(){
 function flipCard(){fFlipped=!fFlipped;renderFiszki();}
 function cardFb(){fFlipped=false;nextCard();}
 function nextCard(){fFlipped=false;fIdx=(fIdx+1)%fOrder.length;renderFiszki();}
-function prevCard(){fFlipped=false;fIdx=(fIdx-1+fOrder.length+1)%fOrder.length;renderFiszki();}
+function prevCard(){fFlipped=false;fIdx=(fIdx-1+fOrder.length)%fOrder.length;renderFiszki();}
 
 // QUIZ PL->ES
-let qOrder=[],qIdx=0,qCorrect=0,qWords=[];
+let qQueue=[],qIdx=0,qCorrect=0,qTotal=0,qDis=[],qSeen=new Set(),qSnap=new Map();
 function startQuiz(){
-  qWords=srSort(fw(qCat));
-  const empty=document.getElementById('q-empty'),main=document.getElementById('quiz-main'),result=document.getElementById('quiz-result');
+  const s=gameWords(qCat);
+  const main=document.getElementById('quiz-main'),result=document.getElementById('quiz-result');
   result.style.display='none';main.style.display='';
-  if(qWords.length<4){empty.style.display='flex';main.style.display='none';return;}
-  empty.style.display='none';
-  qOrder=qWords.map((_,i)=>i);qIdx=0;qCorrect=0;renderQ();
+  document.getElementById('q-empty').style.display='none';
+  if(s.dis.length<4){gameEmpty('q-empty',main,NEED4);return;}
+  if(!s.q.length){gameEmpty('q-empty',main,noWordsMsg());return;}
+  qDis=s.dis;qQueue=[...s.q];qTotal=qQueue.length;qIdx=0;qCorrect=0;qSeen=new Set();qSnap=snapLv(s.q);
+  renderQ();
 }
 function renderQ(){
-  if(qIdx>=qOrder.length){
+  if(qIdx>=qQueue.length){
     document.getElementById('quiz-main').style.display='none';
     const r=document.getElementById('quiz-result');r.style.display='flex';
-    const p=Math.round((qCorrect/qOrder.length)*100);
-    document.getElementById('r-score').textContent=qCorrect+'/'+qOrder.length;
-    document.getElementById('r-label').textContent=p+'% — '+(p>=80?'Świetnie!':p>=50?'Nieźle!':'Ćwicz dalej!');
+    const p=Math.round((qCorrect/qTotal)*100);
+    document.getElementById('r-score').textContent=qCorrect+'/'+qTotal;
+    document.getElementById('r-label').textContent='za pierwszym razem: '+p+'%'+noteLv(qSnap);
     return;
   }
-  document.getElementById('q-prog').style.width=((qIdx/qOrder.length)*100)+'%';
-  const w=qWords[qOrder[qIdx]];
+  document.getElementById('q-prog').style.width=((qIdx/qQueue.length)*100)+'%';
+  const w=qQueue[qIdx];
   document.getElementById('q-word').textContent=w.pl;
-  const dis=qWords.filter((_,i)=>i!==qOrder[qIdx]).sort(()=>Math.random()-.5).slice(0,3);
-  buildOpts(document.getElementById('q-opts'),[...dis,w].sort(()=>Math.random()-.5),w,'es',(ok)=>{
-    srUpdate(w,ok);if(ok)qCorrect++;document.getElementById('q-next').style.display='block';
+  const dis=pickDis(qDis,w,'es',3);
+  buildOpts(document.getElementById('q-opts'),shuffled([...dis,w]),w,'es',(ok)=>{
+    if(!qSeen.has(w)){qSeen.add(w);srUpdate(w,ok);if(ok)qCorrect++;}
+    if(!ok)qQueue.push(w);   // błędne wracają na koniec rundy
+    document.getElementById('q-next').style.display='block';
   });
   document.getElementById('q-next').style.display='none';
 }
 function nextQ(){qIdx++;renderQ();}
 
 // QUIZ ES->PL
-let qrOrder=[],qrIdx=0,qrCorrect=0,qrWords=[];
+let qrQueue=[],qrIdx=0,qrCorrect=0,qrTotal=0,qrDis=[],qrSeen=new Set(),qrSnap=new Map();
 function startQuizR(){
-  qrWords=srSort(fw(qrCat));
-  const empty=document.getElementById('qr-empty'),main=document.getElementById('quizr-main'),result=document.getElementById('quizr-result');
+  const s=gameWords(qrCat);
+  const main=document.getElementById('quizr-main'),result=document.getElementById('quizr-result');
   result.style.display='none';main.style.display='';
-  if(qrWords.length<4){empty.style.display='flex';main.style.display='none';return;}
-  empty.style.display='none';
-  qrOrder=qrWords.map((_,i)=>i);qrIdx=0;qrCorrect=0;renderQR();
+  document.getElementById('qr-empty').style.display='none';
+  if(s.dis.length<4){gameEmpty('qr-empty',main,NEED4);return;}
+  if(!s.q.length){gameEmpty('qr-empty',main,noWordsMsg());return;}
+  qrDis=s.dis;qrQueue=[...s.q];qrTotal=qrQueue.length;qrIdx=0;qrCorrect=0;qrSeen=new Set();qrSnap=snapLv(s.q);
+  renderQR();
 }
 function renderQR(){
-  if(qrIdx>=qrOrder.length){
+  if(qrIdx>=qrQueue.length){
     document.getElementById('quizr-main').style.display='none';
     const r=document.getElementById('quizr-result');r.style.display='flex';
-    const p=Math.round((qrCorrect/qrOrder.length)*100);
-    document.getElementById('qr-score').textContent=qrCorrect+'/'+qrOrder.length;
-    document.getElementById('qr-label').textContent=p+'% — '+(p>=80?'Świetnie!':p>=50?'Nieźle!':'Ćwicz dalej!');
+    const p=Math.round((qrCorrect/qrTotal)*100);
+    document.getElementById('qr-score').textContent=qrCorrect+'/'+qrTotal;
+    document.getElementById('qr-label').textContent='za pierwszym razem: '+p+'%'+noteLv(qrSnap);
     return;
   }
-  document.getElementById('qr-prog').style.width=((qrIdx/qrOrder.length)*100)+'%';
-  const w=qrWords[qrOrder[qrIdx]];
+  document.getElementById('qr-prog').style.width=((qrIdx/qrQueue.length)*100)+'%';
+  const w=qrQueue[qrIdx];
   document.getElementById('qr-word').textContent=w.es;
-  const dis=qrWords.filter((_,i)=>i!==qrOrder[qrIdx]).sort(()=>Math.random()-.5).slice(0,3);
-  buildOpts(document.getElementById('qr-opts'),[...dis,w].sort(()=>Math.random()-.5),w,'pl',(ok)=>{
-    srUpdate(w,ok);if(ok)qrCorrect++;document.getElementById('qr-next').style.display='block';
+  const dis=pickDis(qrDis,w,'pl',3);
+  buildOpts(document.getElementById('qr-opts'),shuffled([...dis,w]),w,'pl',(ok)=>{
+    if(!qrSeen.has(w)){qrSeen.add(w);srUpdate(w,ok);if(ok)qrCorrect++;}
+    if(!ok)qrQueue.push(w);
+    document.getElementById('qr-next').style.display='block';
   });
   document.getElementById('qr-next').style.display='none';
 }
@@ -781,18 +955,24 @@ function buildOpts(grid,opts,correct,field,onAnswer){
 }
 
 // PRZEZYJ
-let pOrder=[],pIdx=0,pLives=3,pScore=0,pWords=[];
+let pQueue=[],pIdx=0,pLives=3,pScore=0,pDis=[],pSnap=new Map();
 function worstWords(cat){
   const ws=fw(cat);
   return[...ws].sort((a,b)=>(pct(a)??-1)-(pct(b)??-1)).slice(0,20);
 }
 function startPrzezyj(){
-  pWords=worstWords(pCat);
-  const empty=document.getElementById('p-empty'),main=document.getElementById('przezyj-main'),result=document.getElementById('przezyj-result');
+  const main=document.getElementById('przezyj-main'),result=document.getElementById('przezyj-result');
   result.style.display='none';main.style.display='';
-  if(pWords.length<4){empty.style.display='flex';main.style.display='none';return;}
-  empty.style.display='none';
-  pOrder=pWords.map((_,i)=>i);pIdx=0;pLives=3;pScore=0;
+  document.getElementById('p-empty').style.display='none';
+  const dis=fw(pCat,true);
+  let ws;
+  if(poolOn()){
+    const s=buildPool(pCat);
+    ws=[...s.pool,...s.review].sort((a,b)=>(pct(a)??-1)-(pct(b)??-1));
+  }else ws=worstWords(pCat);
+  if(dis.length<4){gameEmpty('p-empty',main,NEED4);return;}
+  if(!ws.length){gameEmpty('p-empty',main,noWordsMsg());return;}
+  pDis=dis;pQueue=ws;pIdx=0;pLives=3;pScore=0;pSnap=snapLv(ws);
   renderLives();renderP();
 }
 function renderLives(){
@@ -800,14 +980,14 @@ function renderLives(){
   for(let i=0;i<3;i++){const s=document.createElement('span');s.className='life'+(i>=pLives?' lost':'');s.textContent='❤️';row.appendChild(s);}
 }
 function renderP(){
-  if(pIdx>=pOrder.length){endPrzezyj(true,pScore);return;}
-  document.getElementById('p-prog').style.width=((pIdx/pOrder.length)*100)+'%';
-  const w=pWords[pOrder[pIdx]];
+  if(pIdx>=pQueue.length){endPrzezyj(true,pScore);return;}
+  document.getElementById('p-prog').style.width=((pIdx/pQueue.length)*100)+'%';
+  const w=pQueue[pIdx];
   document.getElementById('p-word').textContent=w.pl;
-  const pOptsGrid = document.getElementById('p-opts');
-  pOptsGrid.style.gridTemplateColumns = '1fr 1fr';
-  const dis=pWords.filter((_,i)=>i!==pOrder[pIdx]).sort(()=>Math.random()-.5).slice(0,optsCount-1);
-  buildOpts(pOptsGrid,[...dis,w].sort(()=>Math.random()-.5),w,'es',(ok)=>{
+  const pOptsGrid=document.getElementById('p-opts');
+  pOptsGrid.style.gridTemplateColumns='1fr 1fr';
+  const dis=pickDis(pDis,w,'es',optsCount-1);
+  buildOpts(pOptsGrid,shuffled([...dis,w]),w,'es',(ok)=>{
     srUpdate(w,ok);
     if(ok){pScore++;}
     else{pLives--;renderLives();if(pLives<=0){setTimeout(()=>endPrzezyj(false,pScore),900);return;}}
@@ -822,18 +1002,19 @@ function endPrzezyj(won,score){
   const el=document.getElementById('p-score');
   el.textContent=won?score+'✓':score+'✗';
   el.className='survive-score '+(won?'win':'lose');
-  document.getElementById('p-label').textContent=won?'Przeżyłeś! Wszystkie '+score+' słówek!':'Koniec gry! '+score+' słówek bez błędu.';
+  document.getElementById('p-label').textContent=(won?'Przeżyłeś! Wszystkie '+score+' słówek!':'Koniec gry! '+score+' słówek bez błędu.')+noteLv(pSnap);
 }
 
 // NAPISZ
-let napOrder=[],napIdx=0,napCorrect=0,napWords=[];
+let napQueue=[],napIdx=0,napCorrect=0,napTotal=0,napSeen=new Set(),napSnap=new Map();
 function startNapisz(){
-  napWords=srSort(fw(napCat));
-  const empty=document.getElementById('nap-empty'),main=document.getElementById('napisz-main'),result=document.getElementById('napisz-result');
+  const s=gameWords(napCat);
+  const main=document.getElementById('napisz-main'),result=document.getElementById('napisz-result');
   result.style.display='none';main.style.display='';
-  if(napWords.length<2){empty.style.display='flex';main.style.display='none';return;}
-  empty.style.display='none';
-  napOrder=napWords.map((_,i)=>i);napIdx=0;napCorrect=0;renderNapisz();
+  document.getElementById('nap-empty').style.display='none';
+  if(!s.q.length){gameEmpty('nap-empty',main,noWordsMsg());return;}
+  napQueue=[...s.q];napTotal=napQueue.length;napIdx=0;napCorrect=0;napSeen=new Set();napSnap=snapLv(s.q);
+  renderNapisz();
 }
 function normalize(s){return s.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
 function levenshtein(a,b){
@@ -844,23 +1025,23 @@ function levenshtein(a,b){
 }
 function renderNapisz(){
   const fb=document.getElementById('nap-feedback'),next=document.getElementById('nap-next');
-  if(napIdx>=napOrder.length){
+  if(napIdx>=napQueue.length){
     document.getElementById('napisz-main').style.display='none';
     const r=document.getElementById('napisz-result');r.style.display='flex';
-    const p=Math.round((napCorrect/napOrder.length)*100);
-    document.getElementById('nap-score').textContent=napCorrect+'/'+napOrder.length;
-    document.getElementById('nap-label').textContent=p+'% poprawnych — '+(p>=80?'Świetnie!':p>=50?'Nieźle!':'Ćwicz dalej!');
+    const p=Math.round((napCorrect/napTotal)*100);
+    document.getElementById('nap-score').textContent=napCorrect+'/'+napTotal;
+    document.getElementById('nap-label').textContent='za pierwszym razem: '+p+'%'+noteLv(napSnap);
     return;
   }
-  document.getElementById('nap-prog').style.width=((napIdx/napOrder.length)*100)+'%';
-  document.getElementById('nap-word').textContent=napWords[napOrder[napIdx]].pl;
+  document.getElementById('nap-prog').style.width=((napIdx/napQueue.length)*100)+'%';
+  document.getElementById('nap-word').textContent=napQueue[napIdx].pl;
   document.getElementById('nap-inp').value='';
   fb.style.display='none';next.style.display='none';
   document.getElementById('nap-inp').disabled=false;
   setTimeout(()=>document.getElementById('nap-inp').focus(),50);
 }
 function checkNapisz(){
-  const w=napWords[napOrder[napIdx]];
+  const w=napQueue[napIdx];
   const input=document.getElementById('nap-inp').value.trim();
   if(!input)return;
   document.getElementById('nap-inp').disabled=true;
@@ -875,7 +1056,8 @@ function checkNapisz(){
   } else {
     fb.className='nap-feedback wrong';fb.innerHTML='✗ Błąd. Poprawnie: <strong>'+correct+'</strong>';
   }
-  srUpdate(w,ok);if(ok)napCorrect++;
+  if(!napSeen.has(w)){napSeen.add(w);srUpdate(w,ok);if(ok)napCorrect++;}
+  if(!ok)napQueue.push(w);   // błędne wracają na koniec rundy
   document.getElementById('nap-next').style.display='block';
 }
 function nextNapisz(){napIdx++;renderNapisz();}
@@ -883,12 +1065,15 @@ function nextNapisz(){napIdx++;renderNapisz();}
 // PARY
 let parSelected=null,parMatched=0,parTotal=0,parMoves=0;
 function startPary(){
-  const all=fw(parCat,false);
-  const ws=all.sort(()=>Math.random()-.5).slice(0,pairsCount);
+  const base=gameWords(parCat);
   const empty=document.getElementById('par-empty'),grid=document.getElementById('par-grid'),result=document.getElementById('pary-result');
-  result.style.display='none';grid.style.display='';
-  if(all.length<4){empty.style.display='flex';grid.style.display='none';return;}
-  empty.style.display='none';
+  result.style.display='none';grid.style.display='';empty.style.display='none';
+  if(base.dis.length<4){gameEmpty('par-empty',grid,NEED4);return;}
+  let ws=base.q.slice(0,pairsCount);
+  if(ws.length<pairsCount){
+    const extra=shuffled(base.dis.filter(w=>!ws.includes(w)));
+    ws=[...ws,...extra.slice(0,pairsCount-ws.length)];
+  }
   parSelected=null;parMatched=0;parTotal=ws.length;parMoves=0;
   document.getElementById('par-pairs').textContent='0/'+parTotal;
   document.getElementById('par-status').textContent='Wybierz dwie pasujące karty';
@@ -1141,6 +1326,9 @@ function openGraConfig(name){
 
   renderConfigCatBar();
 
+  document.getElementById('config-pool-section').style.display = name === 'odmiana' ? 'none' : '';
+  renderPoolUI();
+
   const tenseSec = document.getElementById('config-tenses-section');
   const pairsSec = document.getElementById('config-pairs-section');
   const optsSec = document.getElementById('config-opts-section');
@@ -1194,6 +1382,7 @@ function renderConfigCatBar(){
     btn.onclick = () => { configCat = cat; renderConfigCatBar(); };
     bar.appendChild(btn);
   });
+  renderPoolUI();
 }
 
 function renderConfigTenseBar(){
@@ -1327,7 +1516,7 @@ function renderWordList(){
     let pctClass='pct-none',pctTxt='--';
     if(p!==null){pctTxt=p+'%';pctClass=p>=80?'pct-good':p>=50?'pct-mid':'pct-bad';}
     const el=document.createElement('div');el.className='witem';
-    el.innerHTML=`<span class="witem-word">${w.es}</span>${w.conjugation?'<span class="witem-conj" title="Odmiana pobrana">🟢</span>':''}<span class="witem-pct ${pctClass}">${pctTxt}</span>${w.learned?'<span class="witem-learned" title="Nauczone">✓</span>':''}`;
+    el.innerHTML=`<span class="witem-word">${w.es}</span>${w.conjugation?'<span class="witem-conj" title="Odmiana pobrana">🟢</span>':''}<span class="witem-pct ${pctClass}">${pctTxt}</span>${lvlBadge(w)}`;
     el.onclick=()=>openDetail(realIdx);
     list.appendChild(el);
   });
@@ -1351,14 +1540,22 @@ function openDetail(idx){
     srEl.innerHTML=diff<=0?'Gotowe do powtórki!':`Następna powtórka za <span>${days} ${days===1?'dzień':'dni'}</span>`;
   }
   document.getElementById('d-learned-btn').classList.toggle('on',!!w.learned);
+  renderDetailLevel(w);
   renderConjugation(w);
   switchSub('detail');
 }
 function updateWyborSlowkaDesc(){
-  const total = data.words.length;
-  const learned = data.words.filter(w=>w.learned).length;
-  document.getElementById('slownik-desc').textContent = total + ' słówek, ' + learned + ' nauczonych';
+  const c=levelCounts('__all__');
+  document.getElementById('slownik-desc').textContent = data.words.length+' słówek · nowe '+c.n0+' · w nauce '+(c.l1+c.l2)+' · nauczone '+c.l3;
   document.getElementById('kat-desc').textContent = data.cats.length + ' kategorii';
+}
+function renderDetailLevel(w){
+  ensureStats(w);
+  let t=lvlText(w);
+  if(w.lvl>=1&&w.lvl<3)t+=w.pool?' · w aktywnej puli':' · czeka na wolne miejsce w puli';
+  document.getElementById('d-lvl').textContent=t;
+  const steps=w.lvl===3?15:w.lvl===2?10+(w.streak||0):w.lvl===1?(w.streak||0):0;
+  document.getElementById('d-lvl-fill').style.width=Math.round(steps/15*100)+'%';
 }
 
 function closeDetail(){
@@ -1373,8 +1570,18 @@ function closeDetail(){
 }
 function toggleLearned(){
   if(detailIdx===-1)return;
-  const w=data.words[detailIdx];w.learned=!w.learned;
+  const w=data.words[detailIdx];ensureStats(w);
+  w.learned=!w.learned;
+  w.streak=0;w.miss=0;
+  if(w.learned){
+    w.lvl=3;w.pool=false;
+    w.stats.interval=Math.max(3,w.stats.interval);
+    w.stats.nextReview=Date.now()+3*DAY_MS;
+  }else{
+    w.lvl=1;w.pool=true;w.stats.nextReview=0;
+  }
   document.getElementById('d-learned-btn').classList.toggle('on',w.learned);
+  renderDetailLevel(w);
   save();
 }
 
@@ -1541,7 +1748,7 @@ function openCatDetail(cat){
       let pctClass='pct-none',pctTxt='--';
       if(p!==null){pctTxt=p+'%';pctClass=p>=80?'pct-good':p>=50?'pct-mid':'pct-bad';}
       const el=document.createElement('div');el.className='witem';
-      el.innerHTML=`<span class="witem-word">${w.es}</span>${w.conjugation?'<span class="witem-conj" title="Odmiana pobrana">🟢</span>':''}<span class="witem-pct ${pctClass}">${pctTxt}</span>${w.learned?'<span class="witem-learned">✓</span>':''}`;
+      el.innerHTML=`<span class="witem-word">${w.es}</span>${w.conjugation?'<span class="witem-conj" title="Odmiana pobrana">🟢</span>':''}<span class="witem-pct ${pctClass}">${pctTxt}</span>${lvlBadge(w)}`;
       el.onclick=()=>openDetailFromCat(realIdx,cat);
       list.appendChild(el);
     });
