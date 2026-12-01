@@ -1,0 +1,3819 @@
+{
+ "cats": [
+  "HarryPotter 1",
+  "Czasowniki",
+  "Rzeczowniki",
+  "Przymiotniki",
+  "Inne"
+ ],
+ "words": [
+  {
+   "pl": "kończyć",
+   "es": "acabar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "podziwiać",
+   "es": "admirar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "kurczowo się trzymać, czepiać się",
+   "es": "aferrarse",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "chwytać",
+   "es": "agarrar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "przyczaić się",
+   "es": "agazaparse",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "znosić, wytrzymywać",
+   "es": "aguantar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "dusić (się), topić (się)",
+   "es": "ahogar(se)",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "dosięgnąć, osiągnąć",
+   "es": "alcanzar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "oddalać (się), odsuwać",
+   "es": "alejar(se)",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "trzepotać skrzydłami",
+   "es": "aletear",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "świtać",
+   "es": "amanecer",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "grozić",
+   "es": "amenazar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "gasić, wyłączać",
+   "es": "apagar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "opierać się",
+   "es": "apoyarse",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "spieszyć się",
+   "es": "apresurarse",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "ciągnąć, wlec",
+   "es": "arrastrar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "ogarnąć się, wystroić się",
+   "es": "arreglarse",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "ryzykować",
+   "es": "arriesgar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "rzucać, ciskać",
+   "es": "arrojar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "kiwać głową na tak",
+   "es": "asentir",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "przestraszyć się",
+   "es": "asustarse",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "przerażać",
+   "es": "aterrorizar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "złapać",
+   "es": "atrapar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "ośmielić się, odważyć się",
+   "es": "atreverse",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "przygładzać (włosy, wąsy)",
+   "es": "atusar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "wyć",
+   "es": "aullar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "ustalić, dowiedzieć się",
+   "es": "averiguar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "ziewać",
+   "es": "bostezar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "prychać, parskać",
+   "es": "bufar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "gdakać; chwalić się",
+   "es": "cacarear",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "upadać, przewracać się",
+   "es": "caerse",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "nucić pod nosem",
+   "es": "canturrear",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "karać",
+   "es": "castigar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "polować, łapać",
+   "es": "cazar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "cmokać, pstrykać",
+   "es": "chasquear",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "zderzać się, uderzać",
+   "es": "chocar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "wbijać",
+   "es": "clavar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "kuleć",
+   "es": "cojear",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "zachowywać się",
+   "es": "comportarse",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "wstrząsać, poruszać",
+   "es": "conmocionar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "powstrzymywać się",
+   "es": "contenerse",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "poprawiać",
+   "es": "corregir",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "skrzypieć, chrzęścić",
+   "es": "crujir",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "przykrywać",
+   "es": "cubrir",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "zostawiać; pozwalać",
+   "es": "dejar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "zgłaszać, donosić",
+   "es": "denunciar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "pragnąć, życzyć",
+   "es": "desear",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "defilować",
+   "es": "desfilar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "ślizgać (się), przesuwać (się)",
+   "es": "deslizar(se)",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "mdleć, zemdleć",
+   "es": "desmayarse",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "runąć, osunąć się",
+   "es": "desplomarse",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "zatrzymać, aresztować",
+   "es": "detener",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "nie cierpieć, nienawidzić",
+   "es": "detestar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "kierować, zwracać; reżyserować",
+   "es": "dirigir",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "wybaczać, przepraszać",
+   "es": "disculpar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "strzelać",
+   "es": "disparar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "wrzucać, wsypywać, wlewać",
+   "es": "echar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "upić się",
+   "es": "emborracharse",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "popychać",
+   "es": "empujar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "wyprostować się",
+   "es": "enderezarse",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "złościć się",
+   "es": "enfadarse",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "rozwścieczyć",
+   "es": "enfurecer",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "zwijać, skręcać",
+   "es": "enroscar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "ćwiczyć, próbować",
+   "es": "ensayar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "wtrącać się",
+   "es": "entrometerse",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "pomylić się",
+   "es": "equivocarse",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "wymknąć się",
+   "es": "escabullirse",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "rozpłynąć się, zniknąć",
+   "es": "esfumarse",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "wybuchać",
+   "es": "estallar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "rozciągać",
+   "es": "estirar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "wzdrygać się, drżeć",
+   "es": "estremecer(se)",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "użyć po raz pierwszy; wystawić premierę",
+   "es": "estrenar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "unikać, zapobiegać",
+   "es": "evitar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "żądać, wymagać",
+   "es": "exigir",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "bełkotać, mamrotać",
+   "es": "farfullar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "udawać",
+   "es": "fingir",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "pocierać się",
+   "es": "frotarse",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "marszczyć",
+   "es": "fruncir",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "obracać, skręcać",
+   "es": "girar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "znajdować, odnajdywać",
+   "es": "hallar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "ranić",
+   "es": "herir",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "zrównywać, wyrównywać",
+   "es": "igualar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "naruszać, łamać (przepisy)",
+   "es": "infringir",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "zalewać",
+   "es": "inundar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "dyszeć, sapać",
+   "es": "jadear",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "przysięgać",
+   "es": "jurar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "sądzić, oceniać",
+   "es": "juzgar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "popłakiwać, kwilić",
+   "es": "lloriquear",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "wysyłać, rozkazywać",
+   "es": "mandar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "obsługiwać, kierować, prowadzić",
+   "es": "manejar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "dostać zawrotów głowy, mieć mdłości",
+   "es": "marearse",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "mamrotać, burczeć",
+   "es": "mascullar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "wtrącać się, wchodzić; meterse con: zaczepiać",
+   "es": "meterse",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "podgryzać",
+   "es": "mordisquear",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "mamrotać, szemrać",
+   "es": "murmurar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "obrażać",
+   "es": "ofender",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "węszyć",
+   "es": "olfatear",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "mrugać",
+   "es": "parpadear",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "mrugać",
+   "es": "pestañear",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "przyłapać, złapać (pot.)",
+   "es": "pillar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "zachowywać się",
+   "es": "portarse",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "pożyczać",
+   "es": "prestar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "łamać (zasady), nadwerężać",
+   "es": "quebrantar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "zostawać, pozostawać",
+   "es": "quedarse",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "narzekać",
+   "es": "quejarse",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "palić, przypalać",
+   "es": "quemar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "zastępować",
+   "es": "reemplazar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "burczeć niezadowolony",
+   "es": "refunfuñar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "wiosłować",
+   "es": "remar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "naprawiać",
+   "es": "reparar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "dudnić, huczeć",
+   "es": "retumbar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "ujawniać",
+   "es": "revelar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "toczyć się",
+   "es": "rodar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "chrapać",
+   "es": "roncar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "czerwienić się",
+   "es": "ruborizarse",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "potrząsać, otrząsać",
+   "es": "sacudir",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "kontynuować, podążać",
+   "es": "seguir",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "wskazywać",
+   "es": "señalar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "gwizdać",
+   "es": "silbar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "wzdrygnąć się",
+   "es": "sobresaltarse",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "łkać",
+   "es": "sollozar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "puszczać, wypuszczać",
+   "es": "soltar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "dzwonić, brzmieć",
+   "es": "sonar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "omijać, wymijać; losować",
+   "es": "sortear",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "zdarzać się, następować",
+   "es": "suceder",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "sugerować",
+   "es": "sugerir",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "trzymać, przytrzymywać",
+   "es": "sujetar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "szeptać",
+   "es": "susurrar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "nucić",
+   "es": "tararear",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "jąkać się",
+   "es": "tartamudear",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "tkać, dziergać",
+   "es": "tejer",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "drżeć",
+   "es": "temblar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "bać się, obawiać się",
+   "es": "temer",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "kaszleć",
+   "es": "toser",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "zaburzać, wytrącać z równowagi",
+   "es": "trastornar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "próbować; tratarse de: chodzić o",
+   "es": "tratar(se)",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "pohukiwać (sowa)",
+   "es": "ulular",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "łączyć (się)",
+   "es": "unir(se)",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "przepowiadać",
+   "es": "vaticinar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "pilnować, obserwować",
+   "es": "vigilar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "wiwatować",
+   "es": "vitorear",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "wracać; volverse: stawać się",
+   "es": "volver",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "brzęczeć, buczeć",
+   "es": "zumbar",
+   "cat": [
+    "HarryPotter 1",
+    "Czasowniki"
+   ]
+  },
+  {
+   "pl": "jodła, choinka",
+   "es": "el abeto",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "chodnik",
+   "es": "la acera",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "zagadka",
+   "es": "el acertijo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "wydarzenie",
+   "es": "el acontecimiento",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "kostka brukowa, bruk",
+   "es": "el adoquín",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "orzeł",
+   "es": "el águila",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "dziura",
+   "es": "el agujero",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "szachy",
+   "es": "el ajedrez",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "skrzydło",
+   "es": "el ala",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "spiżarka, szafka we wnęce",
+   "es": "la alacena",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "parapet",
+   "es": "el alféizar",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "dywan",
+   "es": "la alfombra",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "obcy, kosmita",
+   "es": "el alienígena",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "ulga",
+   "es": "el alivio",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "gorycz",
+   "es": "la amargura",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "bursztyn",
+   "es": "el ámbar",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "peron",
+   "es": "el andén",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "nastrój, otucha, odwaga",
+   "es": "el ánimo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "zachcianka, kaprys",
+   "es": "el antojo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "zbroja",
+   "es": "la armadura",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "atak, szturm",
+   "es": "el asalto",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "zdumienie",
+   "es": "el asombro",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "pogrzebacz",
+   "es": "el atizador",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "syczek (mała sowa)",
+   "es": "el autillo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "płycizna, mielizna",
+   "es": "el bajío",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "kula, pocisk",
+   "es": "la bala",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "laska",
+   "es": "el bastón",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "szlafrok, fartuch",
+   "es": "la bata",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "kufer",
+   "es": "el baúl",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "napad złości",
+   "es": "el berrinche",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "rozwidlenie",
+   "es": "la bifurcación",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "sowa (puchacz)",
+   "es": "el búho",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "skrzynka pocztowa",
+   "es": "el buzón",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "rycerz, dżentelmen",
+   "es": "el caballero",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "chatka",
+   "es": "la cabaña",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "włosy",
+   "es": "el cabello",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "dynia",
+   "es": "la calabaza",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "kocioł",
+   "es": "el caldero",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "nagniotek, odcisk",
+   "es": "el callo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "mistrzostwa, turniej",
+   "es": "el campeonato",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "armata, lufa",
+   "es": "el cañón",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "peleryna, płaszcz; warstwa",
+   "es": "la capa",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "ślimak",
+   "es": "el caracol",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "bezczelny typ; bezczelność (pot.)",
+   "es": "la caradura",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "sopel lodu",
+   "es": "el carámbano",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "kopyto; kask",
+   "es": "el casco",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "kara",
+   "es": "el castigo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "bóbr",
+   "es": "el castor",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "brew",
+   "es": "la ceja",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "zapałka",
+   "es": "la cerilla",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "ulewa",
+   "es": "el chaparrón",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "pisk, wrzask",
+   "es": "el chillido",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "zderzenie, szok",
+   "es": "el choque",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "chata, szałas",
+   "es": "la choza",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "blizna",
+   "es": "la cicatriz",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "talia, pas",
+   "es": "la cintura",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "klucz (do szyfru), wskazówka",
+   "es": "la clave",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "gwóźdź",
+   "es": "el clavo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "ogon; klej; kolejka",
+   "es": "la cola",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "kieł",
+   "es": "el colmillo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "płatek",
+   "es": "el copo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "krawat",
+   "es": "la corbata",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "żebro",
+   "es": "la costilla",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "stworzenie",
+   "es": "la criatura",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "karteczka kolekcjonerska; chrom",
+   "es": "el cromo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "wiadro; sześcian",
+   "es": "el cubo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "szyja, kołnierz",
+   "es": "el cuello",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "wina, poczucie winy",
+   "es": "la culpabilidad",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "szkoda",
+   "es": "el daño",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "porażka",
+   "es": "la derrota",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "zdrobnienie",
+   "es": "el diminutivo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "skrzat, goblin",
+   "es": "el duende",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "właściciel, gospodarz",
+   "es": "el dueño",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "korek uliczny",
+   "es": "el embotellamiento",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "trening",
+   "es": "el entrenamiento",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "stołek, podnóżek",
+   "es": "el escabel",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "wystawa sklepowa",
+   "es": "el escaparate",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "miotła",
+   "es": "la escoba",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "spadająca gwiazda",
+   "es": "la estrella fugaz",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "kot, kotowaty",
+   "es": "el felino",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "wycieraczka",
+   "es": "el felpudo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "kolejka, rząd",
+   "es": "la fila",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "flet",
+   "es": "la flauta",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "grzywka",
+   "es": "el flequillo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "dno, głębia, tył",
+   "es": "el fondo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "oziębłość, chłód",
+   "es": "la frialdad",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "półmisek; fontanna; źródło",
+   "es": "la fuente",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "ucieczka, wyciek",
+   "es": "la fuga",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "chuligan, rozrabiaka",
+   "es": "el gamberro",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "bliźniak",
+   "es": "el gemelo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "jęk",
+   "es": "el gemido",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "słodycz, smakołyk",
+   "es": "la golosina",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "kryza",
+   "es": "la gorguera",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "czapka",
+   "es": "el gorro",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "kropla",
+   "es": "la gota",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "zawias",
+   "es": "el gozne",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "drażetka",
+   "es": "la gragea",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "ochroniarz",
+   "es": "el guardaespaldas",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "czarodziejka, wiedźma",
+   "es": "la hechicera",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "rana",
+   "es": "la herida",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "chwast",
+   "es": "el hierbajo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "wątroba",
+   "es": "el hígado",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "pysk",
+   "es": "el hocico",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "liść; kartka",
+   "es": "la hoja",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "opadłe liście, ściółka",
+   "es": "la hojarasca",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "wilkołak",
+   "es": "el hombre lobo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "grzyb",
+   "es": "el hongo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "dołeczek",
+   "es": "el hoyuelo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "skarbonka",
+   "es": "la hucha",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "toaleta, muszla klozetowa",
+   "es": "el inodoro",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "szklarnia",
+   "es": "el invernadero",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "oszczep",
+   "es": "la jabalina",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "szach-mat",
+   "es": "el jaque mate",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "klatka",
+   "es": "la jaula",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "sweter",
+   "es": "el jersey",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "jeździec",
+   "es": "el jinete",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "rozsądek, osąd, proces",
+   "es": "el juicio",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "sąd",
+   "es": "el juzgado",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "Ciemna Strona",
+   "es": "el Lado Oscuro",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "łza",
+   "es": "la lágrima",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "szkoda, litość",
+   "es": "la lástima",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "mosiądz",
+   "es": "el latón",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "lojalność",
+   "es": "la lealtad",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "sowa (płomykówka)",
+   "es": "la lechuza",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "drewno opałowe",
+   "es": "la leña",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "listwa, belka",
+   "es": "el listón",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "płacz",
+   "es": "el llanto",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "grzbiet, polędwica",
+   "es": "el lomo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "papuga",
+   "es": "el loro",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "złośliwość, zło",
+   "es": "la malignidad",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "rączka, trzonek; mango (owoc)",
+   "es": "el mango",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "koc",
+   "es": "la manta",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "młotek",
+   "es": "el martillo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "loch",
+   "es": "la mazmorra",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "umysł",
+   "es": "la mente",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "stos, kupa",
+   "es": "el montón",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "jeżyna, morwa",
+   "es": "la mora",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "ugryzienie",
+   "es": "el mordisco",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "lada, kontuar (recepcji)",
+   "es": "el mostrador",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "muł",
+   "es": "la mula",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "tłum",
+   "es": "la multitud",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "nadgarstek; lalka",
+   "es": "la muñeca",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "nietoperz",
+   "es": "el murciélago",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "mech",
+   "es": "el musgo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "nos",
+   "es": "la nariz",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "mgła",
+   "es": "la niebla",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "niezapominajka",
+   "es": "el nomeolvides",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "kark, potylica",
+   "es": "la nuca",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "knykieć, kostka (palca)",
+   "es": "el nudillo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "orzech",
+   "es": "la nuez",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "ojciec chrzestny",
+   "es": "el padrino",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "gadanina",
+   "es": "la palabrería",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "klaśnięcie, klepnięcie",
+   "es": "la palmada",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "chusteczka, chustka",
+   "es": "el pañuelo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "ściana",
+   "es": "la pared",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "kopniak",
+   "es": "la patada",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "indyk",
+   "es": "el pavo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "czupryna, kudły",
+   "es": "la pelambrera",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "piłka",
+   "es": "la pelota",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "skała, głaz",
+   "es": "el peñasco",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "półmrok",
+   "es": "la penumbra",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "wieszak",
+   "es": "la percha",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "koszmar",
+   "es": "la pesadilla",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "rzęsa",
+   "es": "la pestaña",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "część, element, figura",
+   "es": "la pieza",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "łobuz, spryciarz (pot.)",
+   "es": "el pillastre",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "tablica szkolna; łupek",
+   "es": "la pizarra",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "ołów",
+   "es": "el plomo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "kurz, pył, proszek",
+   "es": "el polvo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "ławka szkolna",
+   "es": "el pupitre",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "gałąź",
+   "es": "la rama",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "gałązka",
+   "es": "la ramita",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "żaba",
+   "es": "la rana",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "piorun, promień",
+   "es": "el rayo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "przedpokój, hol",
+   "es": "el recibidor",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "przerwa szkolna",
+   "es": "el recreo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "kolana (miejsce do siedzenia)",
+   "es": "el regazo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "błyskawica",
+   "es": "el relámpago",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "burak",
+   "es": "la remolacha",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "półka, gzyms",
+   "es": "la repisa",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "portret",
+   "es": "el retrato",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "kolano",
+   "es": "la rodilla",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "twarz",
+   "es": "el rostro",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "szyld, napis",
+   "es": "el rótulo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "prześcieradło",
+   "es": "la sábana",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "ropucha",
+   "es": "el sapo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "zwolennik",
+   "es": "el seguidor",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "dżungla, puszcza",
+   "es": "la selva",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "gwizdek",
+   "es": "el silbato",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "gwizd",
+   "es": "el silbido",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "nagłe drgnięcie, przestrach",
+   "es": "el sobresalto",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "szloch",
+   "es": "el sollozo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "waza do zupy",
+   "es": "la sopera",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "rozmiar",
+   "es": "el tamaño",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "kasa biletowa; szafka",
+   "es": "la taquilla",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "sufit, dach",
+   "es": "el techo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "dżinsy (zwykle lm.)",
+   "es": "el tejano",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "borsuk",
+   "es": "el tejón",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "telewidz",
+   "es": "el telespectador",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "widelec",
+   "es": "el tenedor",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "karuzela",
+   "es": "el tiovivo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "kreda",
+   "es": "la tiza",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "kostka (u nogi)",
+   "es": "el tobillo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "ton",
+   "es": "el tono",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "pszenica",
+   "es": "el trigo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "triumf",
+   "es": "el triunfo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "pień, kłoda",
+   "es": "el tronco",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "kawałek",
+   "es": "el trozo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "smród, odór",
+   "es": "el tufo",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "płot, ogrodzenie",
+   "es": "la valla",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "różdżka",
+   "es": "la varita",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "przewaga",
+   "es": "la ventaja",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "szatnia",
+   "es": "el vestuario",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "szkło",
+   "es": "el vidrio",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "wigilia, dzień przed",
+   "es": "la víspera",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "głosik",
+   "es": "la vocecita",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "długi krok",
+   "es": "la zancada",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "głuptas (pot.)",
+   "es": "el zoquete",
+   "cat": [
+    "HarryPotter 1",
+    "Rzeczowniki"
+   ]
+  },
+  {
+   "pl": "przytulny",
+   "es": "acogedor",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "zasmucony, strapiony",
+   "es": "afligido",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "z ulgą",
+   "es": "aliviado",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "przyjazny",
+   "es": "amistoso",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "obszerny, szeroki",
+   "es": "amplio",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "zjedzony przez mole",
+   "es": "apolillado",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "uzbrojony",
+   "es": "armado",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "pieczony",
+   "es": "asado",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "zdumiewający",
+   "es": "asombroso",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "zawstydzony",
+   "es": "avergonzado",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "drwiący, kpiący",
+   "es": "burlón",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "ciepły",
+   "es": "cálido",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "oślepiający",
+   "es": "cegador",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "zazdrosny",
+   "es": "celoso",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "nachmurzony, ponury",
+   "es": "ceñudo",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "stuknięty, szalony",
+   "es": "chiflado",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "krzykliwy, piskliwy",
+   "es": "chillón",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "tchórzliwy; tchórz",
+   "es": "cobarde",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "skazany, przeklęty",
+   "es": "condenado",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "zamrożony, zmarznięty",
+   "es": "congelado",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "tnący, ostry",
+   "es": "cortante",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "nieprzyjemny",
+   "es": "desagradable",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "zmieszany, speszony",
+   "es": "desconcertado",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "nieznany, nieznajomy",
+   "es": "desconocido",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "zmartwiony, niezadowolony",
+   "es": "disgustado",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "złoty, pozłocony",
+   "es": "dorado",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "oszukany",
+   "es": "engañado",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "oszalały",
+   "es": "enloquecido",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "osadzony na tronie",
+   "es": "entronado",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "ukryty",
+   "es": "escondido",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "upiorny, widmowy",
+   "es": "fantasmal",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "udawany",
+   "es": "fingido",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "chuderlawy",
+   "es": "flacucho",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "gąbczasty, wiotki",
+   "es": "fofo",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "zużyty, wytarty",
+   "es": "gastado",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "gigantyczny",
+   "es": "gigantesco",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "syty; mający dość",
+   "es": "harto",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "lodowaty, zamrożony",
+   "es": "helado",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "ranny",
+   "es": "herido",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "wilgotny",
+   "es": "húmedo",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "ogromny",
+   "es": "inmenso",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "nieprawdopodobny",
+   "es": "inverosímil",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "zdyszany",
+   "es": "jadeante",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "lekki",
+   "es": "ligero",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "płonący",
+   "es": "llameante",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "ponury, żałobny",
+   "es": "lúgubre",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "ciężko ranny",
+   "es": "malherido",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "spleśniały",
+   "es": "mohoso",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "mokry",
+   "es": "mojado",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "znokautowany",
+   "es": "noqueado",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "złowieszczy",
+   "es": "ominoso",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "przeciwny, przeciwległy",
+   "es": "opuesto",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "ciemny",
+   "es": "oscuro",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "blady",
+   "es": "pálido",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "rudowłosy",
+   "es": "pelirrojo",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "reklamowy",
+   "es": "publicitario",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "spiczasty",
+   "es": "puntiagudo",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "spalony",
+   "es": "quemado",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "spokojny, nieruchomy, cichy",
+   "es": "quieto",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "zjełczały, stęchły",
+   "es": "rancio",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "pulchniutki",
+   "es": "regordete",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "wypełniony po brzegi",
+   "es": "repleto",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "sztywny",
+   "es": "rígido",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "pulchny, krępy",
+   "es": "rollizo",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "różowy",
+   "es": "rosado",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "wyłupiasty",
+   "es": "saltón",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "dziki; dzikus",
+   "es": "salvaje",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "suchy",
+   "es": "seco",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "prosty",
+   "es": "sencillo",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "ponury, mroczny",
+   "es": "sombrío",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "senny",
+   "es": "somnoliento",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "subtelny",
+   "es": "sutil",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "ponury, upiorny",
+   "es": "tétrico",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "sztywny",
+   "es": "tieso",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "krzywy, skręcony",
+   "es": "torcido",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "gęsty",
+   "es": "tupido",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "pospolity",
+   "es": "vulgar",
+   "cat": [
+    "HarryPotter 1",
+    "Przymiotniki"
+   ]
+  },
+  {
+   "pl": "ukradkiem, po cichu",
+   "es": "a escondidas",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "w połowie (np. grudnia)",
+   "es": "a mediados de",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "pod opieką",
+   "es": "al cuidado de",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "myśląc o tym; na myśl o",
+   "es": "al pensar",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "wokół, naokoło",
+   "es": "alrededor",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "pospiesznie",
+   "es": "apresuradamente",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "głowa do góry",
+   "es": "arriba el ánimo",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "z tyłu, do tyłu",
+   "es": "atrás",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "ostrożnie",
+   "es": "cautelosamente",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "prawić kazania",
+   "es": "dar sermones",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "zwykle, jak zwykle",
+   "es": "de costumbre",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "nagle",
+   "es": "de golpe",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "natychmiast",
+   "es": "de inmediato",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "kątem oka",
+   "es": "de reojo",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "w każdym razie, tak czy owak",
+   "es": "de todos modos",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "od tamtej pory",
+   "es": "desde entonces",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "z tyłu, za",
+   "es": "detrás",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "odezwać się do, zwrócić się do",
+   "es": "dirigir la palabra",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "w biały dzień",
+   "es": "en pleno día",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "być sztywnym; (pot.) być bez grosza",
+   "es": "estar tieso",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "uścisnąć dłoń",
+   "es": "estrechar la mano",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "chłodno",
+   "es": "fríamente",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "stać w kolejce",
+   "es": "hacer fila",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "ośmieszyć się",
+   "es": "hacer un papelón",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "słyszałem, że...",
+   "es": "he oído decir que...",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "tymczasem",
+   "es": "mientras tanto",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "ani nic w tym stylu",
+   "es": "ni nada por el estilo",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "nawet nie",
+   "es": "ni siquiera",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "ignorować, nie zwracać uwagi",
+   "es": "no hacer caso",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "nie waż się",
+   "es": "no te atrevas",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "ponownie",
+   "es": "nuevamente",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "szczególnie",
+   "es": "particularmente",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "wstać",
+   "es": "ponerse de pie",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "stanąć na palcach",
+   "es": "ponerse de puntillas",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "pozostali, inni",
+   "es": "que los demás",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "dalej coś robić",
+   "es": "seguir + gerundio",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "według, zgodnie z",
+   "es": "según",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  },
+  {
+   "pl": "stały ląd",
+   "es": "tierra firme",
+   "cat": [
+    "HarryPotter 1",
+    "Inne"
+   ]
+  }
+ ]
+}
